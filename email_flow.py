@@ -1,9 +1,12 @@
 """Gumroad -> Brevo follow-up emails. Runs hourly in GitHub Actions.
 1. Pulls new Gumroad sales (free + paid) and adds each buyer to the Brevo list "Levi customers".
 2. Sends the next email of their sequence when it is due (Brevo transactional API, free plan = 300/day).
-   free product  -> 4 emails over 6 days ending with the bundle offer
-   paid pack     -> 2 emails: setup tip, then the upgrade to the bundle
-   bundle buyer  -> sequence stops (they already have everything)
+   Sequences are keyed by product (see PRODUCT_SEQ):
+   anti-ai-slop (free kit)        -> "kit":   3 emails over 4 days, ending with the Writing OS offer
+   claude-writing-guide (free)    -> "guide": 3 emails over 4 days, ending with the Writing OS offer
+   levi-claude-os ($19 Writing OS) -> "os":    2 emails (setup, then a check-in + review ask)
+   Anything else gets no sequence. Someone on "kit"/"guide" who later buys the OS is switched to "os".
+   Contacts from the old sequences ("free", "pack") are skipped, because emails.json no longer has them.
 Secrets: GUMROAD_TOKEN, BREVO_API_KEY. State lives in Brevo contact attributes (no emails stored in this public repo).
 """
 import json, os, sys, urllib.request, urllib.parse, datetime as dt
@@ -53,21 +56,34 @@ def setup():
     return brevo("/contacts/lists", "POST", {"name": LIST_NAME, "folderId": fid})["id"]
 
 
-def classify(sale):
-    p = (sale.get("product_permalink") or sale.get("permalink") or "").lower()
-    name = (sale.get("product_name") or "").lower()
-    if "all-access" in p or "all-access" in name: return "bundle"
-    price = sale.get("price", 0) or 0
-    return "free" if int(price) == 0 else "pack"
+# Keys: Gumroad custom URL slugs and the short product ids shown in the dashboard edit URL.
+PRODUCT_SEQ = {"anti-ai-slop": "kit", "geyhbg": "kit",
+               "claude-writing-guide": "guide", "bkqhch": "guide",
+               "levi-claude-os": "os", "zrvpjl": "os"}
+NAME_SEQ = (("anti-slop kit", "kit"), ("writing mastery guide", "guide"), ("writing os", "os"))
+FREE_SEQS = {"kit", "guide"}
 
+
+def classify(sale):
+    keys = [sale.get("product_permalink"), sale.get("permalink"), sale.get("custom_permalink"),
+            (sale.get("product_url") or sale.get("short_url") or "").rstrip("/").split("/")[-1]]
+    for k in keys:
+        if k and k.lower() in PRODUCT_SEQ:
+            return PRODUCT_SEQ[k.lower()]
+    name = (sale.get("product_name") or "").lower()
+    for needle, seq in NAME_SEQ:
+        if needle in name:
+            return seq
+    return None
 
 def import_sales(list_id):
     since = (NOW - dt.timedelta(days=3)).strftime("%Y-%m-%d")
     n = 0
     for s in gumroad_sales(since):
         email = (s.get("email") or "").strip().lower()
-        if not email or s.get("refunded"): continue
+        if not email or s.get("refunded") or s.get("can_contact") is False: continue
         seq = classify(s)
+        if not seq: continue
         try:
             c = brevo("/contacts/" + urllib.parse.quote(email))
             a = c.get("attributes", {})
@@ -75,14 +91,13 @@ def import_sales(list_id):
             a = None
         if a is None:
             brevo("/contacts", "POST", {"email": email, "listIds": [list_id], "updateEnabled": True,
-                  "attributes": {"LV_SEQ": seq, "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d"), "LV_BUNDLE": seq == "bundle"}})
+                  "attributes": {"LV_SEQ": seq, "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d"), "LV_BUNDLE": False}})
             n += 1
-        elif seq == "bundle" and not a.get("LV_BUNDLE"):
-            brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"attributes": {"LV_BUNDLE": True}})
-        elif seq == "pack" and a.get("LV_SEQ") == "free":  # upgraded from free to a pack: switch sequence
-            brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"attributes": {"LV_SEQ": "pack", "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
+        elif seq == "os" and a.get("LV_SEQ") != "os":  # bought the OS after a freebie: stop the pitch, start setup emails
+            brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"listIds": [list_id], "attributes": {"LV_SEQ": "os", "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
+        elif seq in FREE_SEQS and a.get("LV_SEQ") not in ("os", "kit", "guide"):  # old-sequence contact grabs a new freebie
+            brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"listIds": [list_id], "attributes": {"LV_SEQ": seq, "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
     print("new contacts:", n)
-
 
 def send_due(list_id, emails, sender, footer):
     offset, sent = 0, 0

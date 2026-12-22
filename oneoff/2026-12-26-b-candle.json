@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2026-12-26T16:00:00.000Z",
+ "text": "I gave Claude two facts about a candle (lavender, $24) and it listed 16 more it would have to make up to write the product page.\n\nThe prompt:\n\"Before you write, list every fact you would have to make up. Then write the page using only what I gave you.\"\n\nWithout it, Claude wrote a full page, put brackets around some gaps, and still called the scent \"Soft, floral lavender\" on its own.\n\nWith it, the list came first: size, burn time, wick, where the scent comes from, returns, and 11 more.\n\nThe honest page comes out thin until you answer that list. One run each on Opus 5.6."
+}

@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2027-01-03T16:00:00.000Z",
+ "text": "A LinkedIn post Claude wrote for me had 24 sentences, and it flagged 19 of them when I asked for an audit. I turned its 5 reasons into lines you can paste into a rules file:\n\nSame sentence length: \"Put a sentence under 6 words next to one over 15.\"\nClaims with no proof: \"Back each claim with a fact I gave you, or cut it.\"\nGroup of three: \"List two things or four, unless there really are three.\"\nWarm-up line: \"Start with the first sentence that contains a fact.\"\nSummary ending: \"Stop after the last new point.\"\n\nIf every post swings from 5 words to 20, that becomes a pattern too.\n\nI haven't measured how far these lines bring the 19 down. The audit was one run on Claude Opus 5.6."
+}

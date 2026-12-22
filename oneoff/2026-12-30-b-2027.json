@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2026-12-30T17:00:00.000Z",
+ "text": "The same LinkedIn request gave me about 170 words from Claude with no setup, and about 75 with a rules file and one short writing sample.\n\nSix jobs to do before 2027:\n\n1. Samples: save 3 things you wrote without AI in one file.\n2. Rules: write down what you always cut from its drafts.\n3. Facts: list your prices, policies, products and real reviews.\n4. Gaps: have it list every fact it would have to make up before it writes.\n5. Audit: have it mark the lines in its own draft that sound like AI, with a reason for each.\n6. Cleanup: run one request without your old rules, then delete the ones that changed nothing.\n\nThe files won't catch everything, so you still have to read each draft.\n\nMy test was 3 fresh chats per version on Claude Sonnet 5.5. A newer model may give you different word counts."
+}

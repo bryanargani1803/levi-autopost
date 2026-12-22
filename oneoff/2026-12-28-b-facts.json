@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2026-12-28T16:00:00.000Z",
+ "text": "Claude put a \"free 20-minute books check\" into a welcome email I asked for. Nobody had agreed to it. So this is the file I'd give it before it writes one word for a small shop:\n\nfacts.txt\n├── shop: name, owner, town, opening hours\n├── products: name, price, size, what it's made of\n├── stock: what is available today\n├── shipping: countries, cost, usual days\n├── returns: time limit, who pays\n├── proof: real reviews, copied exactly\n├── voice: two emails you wrote yourself\n└── never promise: free calls, discounts, delivery dates, results\n\nI'd fill in the last line first.\n\nNewer models do this less. You still have to read the draft against the file, because the file can't stop you from posting an old price."
+}

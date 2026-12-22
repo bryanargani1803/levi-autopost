@@ -1,0 +1,8 @@
+{
+ "service": "twitter",
+ "at": "2026-12-24T16:00:00.000Z",
+ "text": "Karpathy's ASD-STE100 tip took the longest sentence in my tax paragraph from 48 words to 30. The paragraph stayed almost the same length, 174 words before and 171 after.\n\nThe odd name belongs to a controlled language for aircraft maintenance manuals. You ask Claude to go most of the way there, and these are the words to add:\n\nWrite it 80% of the way to ASD-STE100.\n\nAverage sentence length fell from 35 words to 21.\n\nThe side effect is stiffness. Mine came back with \"Thus\" and \"Do not use this account for other costs\". I'd use it for a how-to and keep it out of a welcome email.\n\nOne run each on Claude Opus 5.6, both in the image.",
+ "images": [
+  "https://raw.githubusercontent.com/bryanargani1803/levi-autopost/main/media/ste_card.png"
+ ]
+}

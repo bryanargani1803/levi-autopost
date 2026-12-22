@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2027-01-04T15:00:00.000Z",
+ "text": "A banned word list would have caught 0 of the 19 sentences Claude flagged in a 24-sentence LinkedIn post it wrote for me. Its reasons included sentences of the same length and claims with no proof. I ran it once on Opus 5.6, in the same chat."
+}

@@ -1,0 +1,8 @@
+name: oneoff
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["oneoff/*.json"]
+permissions:
+  contents: write
+jobs:

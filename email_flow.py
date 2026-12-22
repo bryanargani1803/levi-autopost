@@ -60,7 +60,7 @@ def setup():
 PRODUCT_SEQ = {"anti-ai-slop": "kit", "geyhbg": "kit",
                "claude-writing-guide": "guide", "bkqhch": "guide",
                "claude-writing-desk": "desk", "bctygp": "desk",
-               "ai-tell-audit": "audit",
+               "ai-tell-audit": "audit", "paodmt": "audit",
                "levi-claude-os": "os", "zrvpjl": "os"}
 NAME_SEQ = (("tell audit", "audit"), ("writing desk", "desk"), ("anti-slop kit", "kit"), ("writing mastery guide", "guide"), ("writing os", "os"))
 FREE_SEQS = {"kit", "guide", "desk", "audit"}

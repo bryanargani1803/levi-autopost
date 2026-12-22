@@ -77,7 +77,7 @@
   {
    "day": 0,
    "subject": "Your OS: do this first",
-   "html": "<p>Thanks for getting Writing OS for Claude.</p><p>Do this first: open 00_START_HERE.pdf, then run the test in 01_SIDE_BY_SIDE_TEST.md. It takes about 2 minutes and shows you the difference before you set anything up.</p><p>Then make a Claude Project, paste 0_project-instructions.md into Instructions, upload the other 8 files, and type VOICE.</p><p>On the free plan, or don't want a Project? Use the file in 05_ONE_FILE_VERSION.</p><p>One question: what's the first thing you want Claude to write for you? Reply with one line. I read every reply.</p><p>Levi</p>"
+   "html": "<p>Thanks for getting Writing OS for Claude.</p><p>Do this first: open 00_START_HERE.pdf, then run the test in 01_SIDE_BY_SIDE_TEST.md. It takes about 2 minutes and shows you the difference before you set anything up.</p><p>Then make a Claude Project, paste 0_project-instructions.md into Instructions, upload the other 8 files, and type VOICE.</p><p>On the free plan, or don't want a Project? Use the file in 05_ONE_FILE_VERSION.</p><p>Bought the bundle? Fill in the fact sheet for your trade first. Your answers go into the fact bank.</p><p>One question: what's the first thing you want Claude to write for you? Reply with one line. I read every reply.</p><p>Levi</p>"
   },
   {
    "day": 4,
@@ -93,6 +93,11 @@
    "day": 11,
    "subject": "Same request, six chats",
    "html": "<p>One Claude test a week. This is the first.</p><p>We sent Claude the same LinkedIn request for a bookkeeping service six times, each in a fresh chat.</p><p>Three times with nothing added: about 170 words every time, a list, four hashtags, and the phrase \"drowning in spreadsheets\".</p><p>Three times with a rules file and one short writing sample: about 75 words every time, no list, no hashtags. Every fact came from the sample.</p><p><b>Try it:</b> open two fresh chats. Send your usual request in one. In the other, paste an email you wrote before the same request. Compare the length first.</p><p>It was a small test on one kind of post, so yours may differ. The prompts are here: <a href=\"https://levitheblue.gumroad.com/make-claude-sound-human\">how to make Claude sound human</a>.</p><p>Levi</p>"
+  },
+  {
+   "day": 14,
+   "subject": "What to put in your fact bank",
+   "html": "<p>If your fact bank only has your name, your service and a price, Claude runs out of facts fast. That's when you see a lot of [NEED FACT].</p><p>Add these 5 today:</p><ul><li>What you don't do</li><li>What's included in the price, and what costs extra</li><li>How long it takes, and what slows it down</li><li>One customer sentence, word for word, with permission</li><li>The one action you want readers to take, with the link</li></ul><p>Want the full list for your trade? Claude Fact Packs have 15 questions each for bookkeepers, coaches, freelancers, online shops, local services and software, plus 48 requests to paste. They cost $29: <a href=\"https://levitheblue.gumroad.com/l/claude-fact-packs?utm_source=email&utm_campaign=os14\">Claude Fact Packs</a>.</p><p>Already bought the bundle? You have them. Look in your Gumroad library.</p><p>Levi</p>"
   },
   {
    "day": 18,
@@ -182,6 +187,23 @@
    "day": 32,
    "subject": "What should I test next?",
    "html": "<p>One Claude test a week, and this week you pick.</p><p>Reply with one number:</p><p>1. Client replies: which prompt keeps the promise small?<br>2. Newsletters: does an outline first change the draft?<br>3. Sales pages: how many claims does Claude add that nobody gave it?<br>4. Something else (tell me)</p><p>I'll run the one with the most replies and send you the full result, including the parts that didn't work.</p><p>Levi</p>"
+  }
+ ],
+ "packs": [
+  {
+   "day": 0,
+   "subject": "Your Fact Packs: start with one",
+   "html": "<p>Thanks for getting Claude Fact Packs.</p><p>Do this first: open START HERE, find your trade, and fill in the fact sheet. Leave a line empty when you don't know the answer.</p><p>Then add that pack's .md file to a Claude Project, or attach it to a chat, and paste one request from section 4.</p><p>One question: which trade are you in? If yours isn't in the six, reply and tell me. It helps me pick the next pack.</p><p>Levi</p>"
+  },
+  {
+   "day": 5,
+   "subject": "Which facts were missing?",
+   "html": "<p>If you've run a request by now, look at the last line of the draft: \"Facts I still need\". Add those answers to your fact sheet and run it again.</p><p>If something didn't work, reply and tell me. The 7-day refund still applies.</p><p>If it helped, an honest rating takes about 10 seconds from your library: <a href=\"https://gumroad.com/library\">gumroad.com/library</a>.</p><p>Levi</p>"
+  },
+  {
+   "day": 10,
+   "subject": "The packs hold your facts. This holds your voice",
+   "html": "<p>Fact Packs tell Claude what's true. They don't tell it how you write.</p><p>Writing OS for Claude does that part. It builds a voice profile from 3 things you wrote, drafts from your facts, and checks each claim before you see the draft. It costs $19, once: <a href=\"https://levitheblue.gumroad.com/l/levi-claude-os?utm_source=email&utm_campaign=packs10\">Writing OS for Claude</a>.</p><p>Happy with the packs alone? Keep going. You don't need both.</p><p>Levi</p>"
   }
  ]
 }

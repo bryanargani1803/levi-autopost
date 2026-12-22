@@ -5,6 +5,8 @@
    anti-ai-slop (free kit)        -> "kit":   3 emails over 4 days, ending with the Writing OS offer
    claude-writing-guide (free)    -> "guide": 3 emails over 4 days, ending with the Writing OS offer
    levi-claude-os ($19 Writing OS) -> "os":    2 emails (setup, then a check-in + review ask)
+   claude-writing-bundle ($39)     -> "os" as well
+   claude-fact-packs ($29)         -> "packs": setup, check-in, Writing OS offer
    Anything else gets no sequence. Someone on "kit"/"guide" who later buys the OS is switched to "os".
    Contacts from the old sequences ("free", "pack") are skipped, because emails.json no longer has them.
 Secrets: GUMROAD_TOKEN, BREVO_API_KEY. State lives in Brevo contact attributes (no emails stored in this public repo).
@@ -61,8 +63,10 @@ PRODUCT_SEQ = {"anti-ai-slop": "kit", "geyhbg": "kit",
                "claude-writing-guide": "guide", "bkqhch": "guide",
                "claude-writing-desk": "desk", "bctygp": "desk",
                "ai-tell-audit": "audit", "paodmt": "audit",
-               "levi-claude-os": "os", "zrvpjl": "os"}
-NAME_SEQ = (("tell audit", "audit"), ("writing desk", "desk"), ("anti-slop kit", "kit"), ("writing mastery guide", "guide"), ("writing os", "os"))
+               "levi-claude-os": "os", "zrvpjl": "os",
+               "claude-writing-bundle": "os", "vhinyu": "os",
+               "claude-fact-packs": "packs", "wngxp": "packs"}
+NAME_SEQ = (("tell audit", "audit"), ("writing desk", "desk"), ("anti-slop kit", "kit"), ("writing mastery guide", "guide"), ("writing os", "os"), ("fact packs", "packs"))
 FREE_SEQS = {"kit", "guide", "desk", "audit"}
 
 
@@ -97,7 +101,9 @@ def import_sales(list_id):
             n += 1
         elif seq == "os" and a.get("LV_SEQ") != "os":  # bought the OS after a freebie: stop the pitch, start setup emails
             brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"listIds": [list_id], "attributes": {"LV_SEQ": "os", "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
-        elif seq in FREE_SEQS and a.get("LV_SEQ") not in ("os", "kit", "guide", "desk", "audit"):  # old-sequence contact grabs a new freebie
+        elif seq == "packs" and a.get("LV_SEQ") not in ("os", "packs"):  # freebie reader bought the packs
+            brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"listIds": [list_id], "attributes": {"LV_SEQ": "packs", "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
+        elif seq in FREE_SEQS and a.get("LV_SEQ") not in ("os", "packs", "kit", "guide", "desk", "audit"):  # old-sequence contact grabs a new freebie
             brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"listIds": [list_id], "attributes": {"LV_SEQ": seq, "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
     print("new contacts:", n)
 

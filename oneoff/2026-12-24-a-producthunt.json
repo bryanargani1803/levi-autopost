@@ -1,0 +1,8 @@
+{
+ "service": "twitter",
+ "at": "2026-12-23T18:00:00.000Z",
+ "text": "my free AI slop checker is on Product Hunt today.\n\npaste a draft and it marks the lines that sound like AI, with the reason next to each one. no sign-up, and your text stays in your browser.\n\nit gets things wrong too. tell me which flag you disagree with:\nhttps://www.producthunt.com/products/ai-slop-checker",
+ "images": [
+  "https://raw.githubusercontent.com/bryanargani1803/levi-autopost/main/media/ph_checker.png"
+ ]
+}

@@ -112,7 +112,7 @@ def send_due(list_id, emails, sender, footer):
             e = emails[seq][step]
             start = dt.datetime.strptime(a["LV_START"][:10], "%Y-%m-%d").replace(tzinfo=dt.timezone.utc)
             if NOW < start + dt.timedelta(days=e["day"]): continue
-            brevo("/smtp/email", "POST", {"sender": sender, "to": [{"email": c["email"]}], "subject": e["subject"],
+            brevo("/smtp/email", "POST", {"sender": sender, "replyTo": sender, "to": [{"email": c["email"]}], "subject": e["subject"],
                   "htmlContent": e["html"] + footer, "tags": [f"{seq}-{step}"]})
             brevo("/contacts/" + urllib.parse.quote(c["email"]), "PUT", {"attributes": {"LV_STEP": step + 1}})
             sent += 1
@@ -134,7 +134,7 @@ def main():
               f'<br>{place}</p>')
     if os.environ.get("TEST") == "true":  # manual check: send the first kit email to the account owner only
         e = json.load(open("emails.json"))["kit"][0]
-        brevo("/smtp/email", "POST", {"sender": sender, "to": [{"email": acc["email"]}], "subject": e["subject"],
+        brevo("/smtp/email", "POST", {"sender": sender, "replyTo": sender, "to": [{"email": acc["email"]}], "subject": e["subject"],
               "htmlContent": e["html"] + footer, "tags": ["test"]})
         print("test email sent"); return
     list_id = setup()

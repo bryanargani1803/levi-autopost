@@ -61,5 +61,22 @@
    "subject": "Your voice, in one profile",
    "html": "<p>Most people describe their voice to Claude in three words. \"Friendly, direct, professional.\" That describes everyone.</p><p>VOICE in Writing OS for Claude works the other way. You paste 3 things you wrote. It returns what you actually do, with quotes: how long your sentences run, how you open, how you close, the words you use, the things you never do. Then it writes a test paragraph so you can say \"yes, that's me\" or \"no, I'm warmer than that\".</p><p>When we tested it on three short sample posts (a made-up candle maker), it picked up lowercase sentence starts, a \"short answer, long answer\" habit, and zero exclamation marks. All three were in the samples. A three-word description would have missed every one.</p><p>After that, BRIEF, DRAFT and CHECK use the profile every time.</p><p>$19, 7-day refund:<br><a href=\"https://levitheblue.gumroad.com/l/levi-claude-os\">levitheblue.gumroad.com/l/levi-claude-os</a></p><p>Levi</p>"
   }
+ ],
+ "audit": [
+  {
+   "day": 0,
+   "subject": "Your audit skill (try it on this first)",
+   "html": "<p>Your skill is in your Gumroad receipt and Library.</p><p>Fastest way to use it: open <b>SKILL as plain text.txt</b>, copy it into a new Claude chat, and paste a draft under it. No install.</p><p>Try it on the last thing Claude wrote for you that you actually sent. When we ran it on a LinkedIn post Claude had just written, it flagged 19 of its own 24 sentences.</p><p>What was your number? Reply in one line, like \"14 of 20\". I read every reply.</p><p>Levi</p>"
+  },
+  {
+   "day": 2,
+   "subject": "The email Claude made up",
+   "html": "<p>I asked Claude, with no setup, for a welcome email for a small bookkeeping business.</p><p>It wrote a nice one. It also offered every new subscriber a \"free 20-minute books check\", promised \"one practical tip a week\", and ended with \"next week I'll show you the 3 expenses sellers forget\".</p><p>The business offered none of that. If you sent it, you'd owe people a free call and a weekly newsletter you never planned.</p><p>Rules fix the tone. They don't fix this, because Claude doesn't know what's true about your business. Two things do:<br>1. A short list of true facts it's allowed to use (and nothing else).<br>2. A check that traces every claim back to that list before you hit send.</p><p>That's what Writing OS for Claude adds: a fact bank, a voice profile built from your own writing, and a CHECK that marks anything it can't trace. In our test it caught one of its own lines and cut it.</p><p>$19, 7-day refund:<br><a href=\"https://levitheblue.gumroad.com/l/levi-claude-os\">levitheblue.gumroad.com/l/levi-claude-os</a></p><p>Levi</p>"
+  },
+  {
+   "day": 4,
+   "subject": "Your voice, in one profile",
+   "html": "<p>Most people describe their voice to Claude in three words. \"Friendly, direct, professional.\" That describes everyone.</p><p>VOICE in Writing OS for Claude works the other way. You paste 3 things you wrote. It returns what you actually do, with quotes: how long your sentences run, how you open, how you close, the words you use, the things you never do. Then it writes a test paragraph so you can say \"yes, that's me\" or \"no, I'm warmer than that\".</p><p>When we tested it on three short sample posts (a made-up candle maker), it picked up lowercase sentence starts, a \"short answer, long answer\" habit, and zero exclamation marks. All three were in the samples. A three-word description would have missed every one.</p><p>After that, BRIEF, DRAFT and CHECK use the profile every time.</p><p>$19, 7-day refund:<br><a href=\"https://levitheblue.gumroad.com/l/levi-claude-os\">levitheblue.gumroad.com/l/levi-claude-os</a></p><p>Levi</p>"
+  }
  ]
 }

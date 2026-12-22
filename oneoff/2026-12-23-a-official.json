@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2026-12-22T19:00:00.000Z",
+ "text": "Anthropic keeps a free prompting guide on its docs site, updated for Opus 5.6.\n\n5 things in it I'd use for writing today:\n\n1. Say what you want instead of what to avoid. \"Write in flowing paragraphs\" works better than \"no bullet points\".\n2. Add the reason. Claude follows a rule better when it knows what the rule is for.\n3. Show it 3 to 5 examples.\n4. Long documents go at the top, your question at the end. They report up to 30% better answers in tests.\n5. Your prompt's own formatting leaks into the answer. Send bullets, get bullets.\n\nSearch \"Claude prompting best practices\". My vote for the most ignored one is number 5."
+}

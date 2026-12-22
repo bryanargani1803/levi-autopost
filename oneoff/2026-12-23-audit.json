@@ -1,0 +1,6 @@
+{
+ "service": "twitter",
+ "at": "2026-12-23T15:00:00.000Z",
+ "text": "I asked Claude to audit its own LinkedIn post.\n\nIt flagged 19 of its own 24 sentences.\n\nThe audit is a free Claude skill. Paste a draft and it quotes every line that reads like AI, then names the 3 fixes that change the most.\n\nIt won't rewrite your draft, and it can't prove who wrote it.\n\ncomment \"AUDIT\" and i'll send it over\n\n(follow me so my dm can reach you)",
+ "video": "https://raw.githubusercontent.com/bryanargani1803/levi-autopost/main/media/audit.mp4"
+}

@@ -60,9 +60,10 @@ def setup():
 PRODUCT_SEQ = {"anti-ai-slop": "kit", "geyhbg": "kit",
                "claude-writing-guide": "guide", "bkqhch": "guide",
                "claude-writing-desk": "desk", "bctygp": "desk",
+               "ai-tell-audit": "audit",
                "levi-claude-os": "os", "zrvpjl": "os"}
-NAME_SEQ = (("writing desk", "desk"), ("anti-slop kit", "kit"), ("writing mastery guide", "guide"), ("writing os", "os"))
-FREE_SEQS = {"kit", "guide", "desk"}
+NAME_SEQ = (("tell audit", "audit"), ("writing desk", "desk"), ("anti-slop kit", "kit"), ("writing mastery guide", "guide"), ("writing os", "os"))
+FREE_SEQS = {"kit", "guide", "desk", "audit"}
 
 
 def classify(sale):
@@ -96,7 +97,7 @@ def import_sales(list_id):
             n += 1
         elif seq == "os" and a.get("LV_SEQ") != "os":  # bought the OS after a freebie: stop the pitch, start setup emails
             brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"listIds": [list_id], "attributes": {"LV_SEQ": "os", "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
-        elif seq in FREE_SEQS and a.get("LV_SEQ") not in ("os", "kit", "guide", "desk"):  # old-sequence contact grabs a new freebie
+        elif seq in FREE_SEQS and a.get("LV_SEQ") not in ("os", "kit", "guide", "desk", "audit"):  # old-sequence contact grabs a new freebie
             brevo("/contacts/" + urllib.parse.quote(email), "PUT", {"listIds": [list_id], "attributes": {"LV_SEQ": seq, "LV_STEP": 0, "LV_START": NOW.strftime("%Y-%m-%d")}})
     print("new contacts:", n)
 

@@ -1,7 +1,7 @@
 name: email-flow
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "7,22,37,52 * * * *"   # GitHub skips many runs, so ask 4x per hour
   workflow_dispatch:
 jobs:
   run:

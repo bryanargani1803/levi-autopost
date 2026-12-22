@@ -132,6 +132,11 @@ def main():
     footer = (f'<p style="color:#888;font-size:12px;margin-top:32px">You got this because you downloaded something from '
               f'levitheblue.gumroad.com. Don\'t want these? Reply "stop" or <a href="mailto:{sender["email"]}?subject=unsubscribe">unsubscribe</a>.'
               f'<br>{place}</p>')
+    if os.environ.get("TEST") == "true":  # manual check: send the first kit email to the account owner only
+        e = json.load(open("emails.json"))["kit"][0]
+        brevo("/smtp/email", "POST", {"sender": sender, "to": [{"email": acc["email"]}], "subject": e["subject"],
+              "htmlContent": e["html"] + footer, "tags": ["test"]})
+        print("test email sent"); return
     list_id = setup()
     import_sales(list_id)
     send_due(list_id, json.load(open("emails.json")), sender, footer)

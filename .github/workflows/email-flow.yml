@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # GitHub skips many runs, so ask 4x per hour
   workflow_dispatch:
+    inputs:
+      test:
+        description: Send one test email to the account owner
+        type: boolean
+        default: true
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -14,3 +19,4 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           SENDER_EMAIL: systemvault7@gmail.com
           POSTAL_ADDRESS: ${{ secrets.POSTAL_ADDRESS }}
+          TEST: ${{ inputs.test }}

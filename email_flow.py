@@ -1,4 +1,4 @@
-"""Gumroad -> Brevo follow-up emails. Runs hourly in GitHub Actions.
+"""Gumroad -> Brevo follow-up emails. Runs every 15 minutes in GitHub Actions.
 1. Pulls new Gumroad sales (free + paid) and adds each buyer to the Brevo list "Levi customers".
 2. Sends the next email of their sequence when it is due (Brevo transactional API, free plan = 300/day).
    Sequences are keyed by product (see PRODUCT_SEQ):
@@ -47,7 +47,7 @@ def setup():
     for name, typ in (("LV_SEQ", "text"), ("LV_STEP", "float"), ("LV_START", "date"), ("LV_BUNDLE", "boolean")):
         try: brevo(f"/contacts/attributes/normal/{name}", "POST", {"type": typ})
         except RuntimeError as e:
-            if "exist" not in str(e).lower(): print("attr", name, e)
+            if not any(w in str(e).lower() for w in ("exist", "must be unique")): print("attr", name, e)
     lists = brevo("/contacts/lists?limit=50").get("lists", [])
     for l in lists:
         if l["name"] == LIST_NAME: return l["id"]
@@ -127,7 +127,8 @@ def main():
     acc = brevo("/account")
     addr = acc.get("address", {})
     sender = {"email": os.environ.get("SENDER_EMAIL") or acc["email"], "name": "Levi"}
-    place = ", ".join(x for x in (addr.get("street"), addr.get("city"), addr.get("zipCode"), addr.get("country")) if x)
+    # Never print the account owner's street address. Set POSTAL_ADDRESS (e.g. a PO box) to show a full one.
+    place = os.environ.get("POSTAL_ADDRESS") or ", ".join(x for x in (addr.get("city"), addr.get("country")) if x)
     footer = (f'<p style="color:#888;font-size:12px;margin-top:32px">You got this because you downloaded something from '
               f'levitheblue.gumroad.com. Don\'t want these? Reply "stop" or <a href="mailto:{sender["email"]}?subject=unsubscribe">unsubscribe</a>.'
               f'<br>{place}</p>')

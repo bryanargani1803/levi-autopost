@@ -12,3 +12,5 @@ jobs:
         env:
           GUMROAD_TOKEN: ${{ secrets.GUMROAD_TOKEN }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SENDER_EMAIL: systemvault7@gmail.com
+          POSTAL_ADDRESS: ${{ secrets.POSTAL_ADDRESS }}

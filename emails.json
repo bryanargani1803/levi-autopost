@@ -3,7 +3,7 @@
   {
    "day": 0,
    "subject": "Your anti-slop file (do this first)",
-   "html": "<p>Your kit is in your Gumroad receipt and Library.</p><p>Do one thing first: open 01_SIDE_BY_SIDE_TEST.md. Same request, two fresh Claude chats, one with the file and one without. It takes about 2 minutes, and you'll see whether it's worth your time.</p><p>Then add 2 or 3 things you wrote yourself to the file. In our test, one short sample changed the result more than the rules did on their own.</p><p>One question: what do you use Claude for most? Reply in one line. I read every reply, and the answers decide what I make next.</p><p>Levi</p>"
+   "html": "<p>Your kit is in your Gumroad receipt and Library.</p><p>Do one thing first: open the PDF and go to page 5. Same request, two new Claude chats, one with the file and one without. It takes about 2 minutes, and you'll see whether it's worth your time.</p><p>Then add 2 or 3 things you wrote yourself to the file. In our test, one short sample changed the result more than the rules did on their own.</p><p>One question: what do you use Claude for most? Reply in one line. I read every reply, and the answers decide what I make next.</p><p>Levi</p>"
   },
   {
    "day": 2,

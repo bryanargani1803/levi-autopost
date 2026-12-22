@@ -2,7 +2,7 @@ name: oneoff
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: "20 1,7,14,16 * * *"
+    - cron: "20 1,7,14,15,16,17,18 * * *"
   push:
     paths: ["oneoff/**", "oneoff.py", ".github/workflows/oneoff.yml"]
 permissions:

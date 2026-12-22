@@ -1,0 +1,32 @@
+{
+ "ai-slop-checker": {
+  "name": "Free AI slop checker",
+  "title": "Free AI Slop Checker: Which Lines Sound Like AI?",
+  "description": "Paste a draft. This free checker marks every sentence that reads like AI and says why. No sign-up. Your text never leaves your browser."
+ },
+ "make-claude-sound-human": {
+  "name": "How to make Claude sound human",
+  "title": "How to Make Claude Sound Human (Tested, With Prompts)",
+  "description": "Six steps that changed Claude’s drafts in our own tests, with the exact prompts. Same request, 3 fresh chats each way: 170 words with four hashtags became 75 with none."
+ },
+ "anti-slop": {
+  "name": "AI phrases to cut",
+  "title": "43 Phrases That Make Writing Sound Like AI (and Fixes)",
+  "description": "43 words, openings, sentence shapes and endings that make a draft read like AI, each with what to do instead. Plus a prompt that finds them in your own text."
+ },
+ "start": {
+  "name": "Start here",
+  "title": "Start Here: Free Claude Writing Skills and Prompts | Levi",
+  "description": "Free Claude skills, prompts and a checker for people who write for work. Make Claude write like you, with nothing invented."
+ },
+ "teams": {
+  "name": "Free Claude writing tools",
+  "title": "Free Claude Writing Tools for Small Teams | Levi",
+  "description": "Free Claude skills, prompts and a checker for people who write for work. Make Claude write like you, with nothing invented."
+ },
+ "partners": {
+  "name": "Affiliates",
+  "title": "Affiliate Program: 65% on Claude Writing Tools | Levi",
+  "description": "Earn 65% of every Writing OS sale you send. $12.35 on a $19 sale before fees. Free products to give your audience first."
+ }
+}

@@ -1,5 +1,5 @@
 {
  "service": "twitter",
  "at": "2026-12-22T19:00:00.000Z",
- "text": "Anthropic keeps a free prompting guide on its docs site, updated for Opus 5.6.\n\n5 things in it I'd use for writing today:\n\n1. Say what you want instead of what to avoid. \"Write in flowing paragraphs\" works better than \"no bullet points\".\n2. Add the reason. Claude follows a rule better when it knows what the rule is for.\n3. Show it 3 to 5 examples.\n4. Long documents go at the top, your question at the end. They report up to 30% better answers in tests.\n5. Your prompt's own formatting leaks into the answer. Send bullets, get bullets.\n\nSearch \"Claude prompting best practices\". My vote for the most ignored one is number 5."
+ "text": "Everyone is posting the coding side of Claude Opus 5.6.\n\nI read Anthropic's prompting page for the writing side. 4 things:\n\n1. It writes shorter than Opus 5.5, and now and then too short for detailed work. When you need all of it, ask for full detail.\n2. Strict word limit? Ask for about 70% of it. Drafts run longer than the model estimates.\n3. Prompts that worked on 5.5 can stay. Change one only when you see a problem.\n4. Old style rules like \"drop grammar for brevity\" made the writing less natural. Delete those.\n\nI'd start with number 2.\n\nWhat's the oldest rule still sitting in your instructions?"
 }

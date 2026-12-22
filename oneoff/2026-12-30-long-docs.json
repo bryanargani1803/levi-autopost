@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2026-12-30T14:00:00.000Z",
+ "text": "Anthropic's own prompt guide says putting your long documents first and the question last can improve answers by up to 30% on complex inputs. most people do the opposite."
+}

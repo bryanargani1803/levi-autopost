@@ -3,8 +3,6 @@ on:
   workflow_dispatch: {}
   schedule:
     - cron: "50 1 * * *"   # 08:50 Jakarta time
-  push:
-    paths: ["watch.py", ".github/workflows/watch.yml"]
 permissions: {contents: read, actions: read}
 jobs:
   check:

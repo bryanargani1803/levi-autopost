@@ -1,0 +1,20 @@
+name: watch
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "50 1 * * *"   # 08:50 Jakarta time
+  push:
+    paths: ["watch.py", ".github/workflows/watch.yml"]
+permissions: {contents: read, actions: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python watch.py
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GUMROAD_TOKEN: ${{ secrets.GUMROAD_TOKEN }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SENDER_EMAIL: systemvault7@gmail.com
+          GITHUB_TOKEN: ${{ github.token }}

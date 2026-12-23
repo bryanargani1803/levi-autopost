@@ -1,0 +1,5 @@
+{
+ "service": "twitter",
+ "at": "2026-12-25T15:00:00.000Z",
+ "text": "I never told Gemini what my demo bookkeeping service includes. It wrote a list of 3 things anyway, plus \"I'll send the onboarding link.\" There is no link.\n\nChatGPT got the same brief and listed 5.\n\nThen I gave both a file with the real facts and one rule: if a fact is missing, write [NEED FACT]. Gemini's offer email came back with\n\n\"You get [NEED FACT: deliverables included in monthly bookkeeping].\"\n\nThat line is ugly and it's the only honest one of the batch. One run each."
+}

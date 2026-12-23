@@ -1,7 +1,5 @@
 name: autopost
 on:
-  schedule:
-    - cron: "5 23 * * *"   # 06:05 Jakarta time, every day
   workflow_dispatch: {}
 permissions:
   contents: write

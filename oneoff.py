@@ -19,6 +19,7 @@ def main():
         inp = {"channelId": chs[p["service"]], "schedulingType": "automatic", "mode": "customScheduled", "dueAt": p["at"], "text": p["text"]}
         if p.get("video"): inp["assets"] = [{"video": {"url": p["video"]}}]
         if p.get("images"): inp["assets"] = [{"image": {"url": u}} for u in p["images"]]
+        if p["service"] == "instagram": inp["metadata"] = {"instagram": {"type": "reel" if p.get("video") else "post", "shouldShareToFeed": True}}
         try: r = gql(CREATE, {"input": inp})["createPost"]
         except Exception as e: r = {"error": str(e)[:600]}
         print(f, r)

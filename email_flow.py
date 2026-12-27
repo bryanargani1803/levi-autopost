@@ -1,17 +1,14 @@
-"""Gumroad -> Brevo follow-up emails. Runs every 15 minutes in GitHub Actions.
+"""Gumroad -> Brevo follow-up emails. Asked to run every 15 minutes; GitHub really runs it about 1-5 times a day.
 1. Pulls new Gumroad sales (free + paid) and adds each buyer to the Brevo list "Levi customers".
 2. Sends the next email of their sequence when it is due (Brevo transactional API, free plan = 300/day).
    Sequences are keyed by product (see PRODUCT_SEQ):
-   anti-ai-slop (free kit)        -> "kit":   3 emails over 4 days, ending with the Writing OS offer
-   claude-writing-guide (free)    -> "guide": 3 emails over 4 days, ending with the Writing OS offer
-   levi-claude-os ($19 Writing OS) -> "os":    2 emails (setup, then a check-in + review ask)
-   claude-writing-bundle ($39)     -> "os" as well
-   claude-fact-packs ($29)         -> "packs": setup, check-in, Writing OS offer
+   free kit, guide, desk, audit: 7 emails over 32 days, first Writing OS offer on day 2
+   levi-claude-os and the bundle: 8 emails over 32 days; claude-fact-packs: 3 emails over 10 days
    Anything else gets no sequence. Someone on "kit"/"guide" who later buys the OS is switched to "os".
    Contacts from the old sequences ("free", "pack") are skipped, because emails.json no longer has them.
 Secrets: GUMROAD_TOKEN, BREVO_API_KEY. State lives in Brevo contact attributes (no emails stored in this public repo).
 """
-import json, os, sys, urllib.request, urllib.parse, datetime as dt
+import json, os, re, sys, urllib.request, urllib.parse, datetime as dt
 
 GT, BK = os.environ.get("GUMROAD_TOKEN"), os.environ.get("BREVO_API_KEY")
 LIST_NAME = "Levi customers"
@@ -27,7 +24,11 @@ def req(url, method="GET", body=None, headers=None):
     except urllib.error.HTTPError as e:
         msg = e.read().decode()[:300]
         if e.code in (400,) and "already exist" in msg.lower(): return {}
-        raise RuntimeError(f"{method} {url.split('?')[0]} -> {e.code} {msg}")
+        # This log is public: never print a URL or reply that can hold a buyer's email.
+        safe = "/".join("<id>" if ("@" in p or "%40" in p) else p for p in url.split("?")[0].split("/"))
+        msg = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "<email>", msg)
+        err = RuntimeError(f"{method} {safe} -> {e.code} {msg}"); err.code = e.code
+        raise err from None
 
 
 def brevo(path, method="GET", body=None):
@@ -83,7 +84,7 @@ def classify(sale):
     return None
 
 def import_sales(list_id):
-    since = (NOW - dt.timedelta(days=3)).strftime("%Y-%m-%d")
+    since = (NOW - dt.timedelta(days=14)).strftime("%Y-%m-%d")
     n = 0
     for s in gumroad_sales(since):
         email = (s.get("email") or "").strip().lower()
@@ -93,7 +94,8 @@ def import_sales(list_id):
         try:
             c = brevo("/contacts/" + urllib.parse.quote(email))
             a = c.get("attributes", {})
-        except RuntimeError:
+        except RuntimeError as e:
+            if getattr(e, "code", None) != 404: raise  # an API problem is not a new contact
             a = None
         if a is None:
             brevo("/contacts", "POST", {"email": email, "listIds": [list_id], "updateEnabled": True,
